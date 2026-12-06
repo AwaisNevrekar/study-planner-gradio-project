@@ -1,0 +1,71 @@
+NORMAL INPUTS
+T1 Subjects added | Expected: 3 | Actual: 3 | PASS
+T2 Study order (hardest first) | Expected: ['Maths', 'Physics', 'English'] | Actual: ['Maths', 'Physics', 'English'] | PASS
+T3 Revision hours (20%, 20%, 10%) | Expected: [4.0, 2.4, 0.8] | Actual: [4.0, 2.4, 0.8] | PASS
+T4 Total hours | Expected: 47.2 | Actual: 47.2 | PASS
+T5 Hours per day for Maths | Expected: 2.4 | Actual: 2.4 | PASS
+T6 Workload at 4.72 hours per day | Expected: Balanced | Actual: Balanced | PASS
+T7 Chart bars (study + revision) | Expected: 6 | Actual: 6 | PASS
+T8 Remove English | Expected: ['Maths', 'Physics'] | Actual: ['Maths', 'Physics'] | PASS
+
+BASE CLASS VS SUBCLASS
+T9 StudyPlan revision (none) | Expected: 0.0 | Actual: 0.0 | PASS
+T10 ExamPlan revision (20%) | Expected: 4.0 | Actual: 4.0 | PASS
+
+BOUNDARY INPUTS
+T11 Days 1 | Expected: Started | Actual: Started | PASS
+T12 Days 60 | Expected: Started | Actual: Started | PASS
+T13 Hours 100 | Expected: Added | Actual: Added | PASS
+T14 Difficulty 4 vs 3 revision | Expected: [2.0, 1.0] | Actual: [2.0, 1.0] | PASS
+T15 Workload at exactly 8 hours | Expected: Heavy | Actual: Heavy | PASS
+T16 Workload at 8.01 hours | Expected: Overloaded - add more days or reduce hours | Actual: Overloaded - add more days or reduce hours | PASS
+
+INVALID INPUTS
+T17 Name blank | Expected: Enter the student name. | Actual: Enter the student name. | PASS
+T18 Days 'ten' | Expected: Enter days left as a whole number from 1 to 60. | Actual: Enter days left as a whole number from 1 to 60. | PASS
+T19 Days '7.5' | Expected: Enter days left as a whole number from 1 to 60. | Actual: Enter days left as a whole number from 1 to 60. | PASS
+T20 Days 0 | Expected: Enter days left as a whole number from 1 to 60. | Actual: Enter days left as a whole number from 1 to 60. | PASS
+T21 Days 61 | Expected: Enter days left as a whole number from 1 to 60. | Actual: Enter days left as a whole number from 1 to 60. | PASS
+T22 Subject blank | Expected: Enter the subject name. | Actual: Enter the subject name. | PASS
+T23 Hours 'abc' | Expected: Enter study hours as a number. | Actual: Enter study hours as a number. | PASS
+T24 Hours 0 | Expected: Enter study hours greater than 0 and up to 100. | Actual: Enter study hours greater than 0 and up to 100. | PASS
+T25 Hours -3 | Expected: Enter study hours greater than 0 and up to 100. | Actual: Enter study hours greater than 0 and up to 100. | PASS
+T26 Hours 100.5 | Expected: Enter study hours greater than 0 and up to 100. | Actual: Enter study hours greater than 0 and up to 100. | PASS
+T27 Hours 'inf' | Expected: Enter study hours greater than 0 and up to 100. | Actual: Enter study hours greater than 0 and up to 100. | PASS
+T28 Difficulty 6 | Expected: Choose a difficulty from 1 to 5. | Actual: Choose a difficulty from 1 to 5. | PASS
+T29 Subjects after invalid inputs | Expected: 0 | Actual: 0 | PASS
+T30 Duplicate 'maths' | Expected: Maths is already in the plan. | Actual: Maths is already in the plan. | PASS
+T31 Remove missing subject | Expected: History is not in the plan. | Actual: History is not in the plan. | PASS
+T32 Show plan with no subjects | Expected: Add a subject first. | Actual: Add a subject first. | PASS
+
+CORRECTION AND RETRY
+T33 Enter hours 'ten' | Expected: Enter study hours as a number. | Actual: Enter study hours as a number. | PASS
+T34 Correct hours to '10' | Expected: Added | Actual: Added | PASS
+T35 Only one subject added | Expected: 1 | Actual: 1 | PASS
+T36 Total after correction (10 + 10%) | Expected: 11.0 | Actual: 11.0 | PASS
+
+SAVE AND LOAD
+T37 Load after restart (name) | Expected: Aisha | Actual: Aisha | PASS
+T38 Load after restart (days) | Expected: 10 | Actual: 10 | PASS
+T39 Load after restart (subjects) | Expected: ['Maths', 'Physics', 'English'] | Actual: ['Maths', 'Physics', 'English'] | PASS
+T40 Loaded total hours | Expected: 47.2 | Actual: 47.2 | PASS
+T41 Save again replaces old rows | Expected: 2 | Actual: 2 | PASS
+T42 Load unknown student | Expected: No saved plan for Omar. | Actual: No saved plan for Omar. | PASS
+T43 Save empty plan | Expected: Add a subject before saving. | Actual: Add a subject before saving. | PASS
+
+SUMMARY
+**Student:** Aisha
+
+Days left: 10
+
+Study hours: 40.00
+
+Revision hours: 7.20
+
+Total hours: 47.20
+
+Hours per day: 4.72
+
+**Workload: Balanced**
+
+Start with: Maths
